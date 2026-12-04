@@ -2,7 +2,7 @@
 //  GymsharkStoreAppApp.swift
 //  GymsharkStoreApp
 //
-//  Created by admin on 04/12/2026.
+//  Created by Sandhya on 04/12/2026.
 //
 
 import SwiftUI
@@ -11,7 +11,7 @@ import SwiftUI
 struct GymsharkStoreAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ProductListView()
         }
     }
 }
