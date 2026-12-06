@@ -49,22 +49,33 @@ final class ProductListViewModel: ObservableObject {
 
     // MARK: - Load Products
 
+    /* load products if needed */
     func loadProducts() async {
+        guard products.isEmpty else { return }
+            await refreshProducts()
+    }
+    
+    func refreshProducts() async {
         guard !isLoading else { return }
 
         isLoading = true
         errorMessage = nil
-
+        
         defer {
             isLoading = false
         }
-
+        
         do {
             products = try await repository.fetchProducts()
             
+        } catch is CancellationError {
+            // Task cancelled, not a user-facing error
+        } catch let error as URLError where error.code == .cancelled {
+            // URLSession cancellation, same
         } catch {
             errorMessage = error.localizedDescription
-        }
+        }        
+
     }
 
     // MARK: - Clear Search

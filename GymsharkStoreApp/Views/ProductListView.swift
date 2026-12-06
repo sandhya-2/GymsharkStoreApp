@@ -1,4 +1,3 @@
-
 //
 //  ProductListView.swift
 //  GymsharkStoreApp
@@ -12,9 +11,9 @@ struct ProductListView: View {
 
     @StateObject private var viewModel: ProductListViewModel
 
-    init(repository: ProductRepository = ProductRepository(
-        apiClient: APIClient()
-    )) {
+    init(
+        repository: ProductRepositoryProtocol = ProductRepository()
+    ) {
         _viewModel = StateObject(
             wrappedValue: ProductListViewModel(
                 repository: repository
@@ -30,11 +29,17 @@ struct ProductListView: View {
 
             contentView
                 .navigationTitle("Gymshark")
+                .searchable(
+                    text: $viewModel.searchText,
+                    prompt: "Search products or colours"
+                )
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Text("\(viewModel.products.count) products")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text(
+                            "^[\(viewModel.filteredProducts.count) product](inflect: true)"
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     }
                 }
                 .task {
@@ -46,7 +51,7 @@ struct ProductListView: View {
                 ) {
                     Button("Retry") {
                         Task {
-                            await viewModel.loadProducts()
+                            await viewModel.refreshProducts()
                         }
                     }
 
@@ -71,6 +76,12 @@ struct ProductListView: View {
         } else if viewModel.products.isEmpty {
 
             emptyState
+
+        } else if viewModel.filteredProducts.isEmpty {
+
+            ContentUnavailableView.search(
+                text: viewModel.searchText
+            )
 
         } else {
 
@@ -98,7 +109,7 @@ struct ProductListView: View {
 
     private var productList: some View {
 
-        List(viewModel.products) { product in
+        List(viewModel.filteredProducts) { product in
 
             NavigationLink {
                 ProductDetailView(product: product)
@@ -109,7 +120,7 @@ struct ProductListView: View {
         }
         .listStyle(.plain)
         .refreshable {
-            await viewModel.loadProducts()
+            await viewModel.refreshProducts()
         }
     }
 
@@ -117,13 +128,15 @@ struct ProductListView: View {
 
     private var emptyState: some View {
 
-        ContentUnavailableView(
-            "No Products Available",
-            systemImage: "bag",
-            description: Text(
-                "There are currently no products to display."
-            )
-        )
+        ContentUnavailableView {
+            Label("No Products Available", systemImage: "bag")
+        } description: {
+            Text("There are currently no products to display.")
+        } actions: {
+            Button("Try Again") {
+                Task { await viewModel.refreshProducts() }
+            }
+        }
     }
 }
 

@@ -70,6 +70,26 @@
                ReferencedContainer = "container:GymsharkStoreApp.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "847F851C30C5B950005980C5"
+               BuildableName = "GymsharkStoreAppTests.xctest"
+               ReferencedContainer = "container:GymsharkStoreApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "847F856730C5BB33005980C5"
+               BuildableName = "GymsharkStoreAppTests.xctest"
+               ReferencedContainer = "container:GymsharkStoreApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
