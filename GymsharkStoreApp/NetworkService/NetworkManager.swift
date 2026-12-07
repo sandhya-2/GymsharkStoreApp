@@ -7,22 +7,25 @@
 
 import Foundation
 
-struct NetworkManager: Networkable {
+protocol Networkable {
+    func get(url: URL) async throws -> Data
+}
 
-    private let urlSession: URLSession
+final class NetworkManager: Networkable {
 
-    init(urlSession: URLSession = .shared) {
+    private let urlSession: Networking
+
+    init(urlSession: Networking = URLSession.shared) {
         self.urlSession = urlSession
     }
 
     func get(url: URL) async throws -> Data {
 
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.timeoutInterval = 30
-
         do {
-            let (data, response) = try await urlSession.data(for: request)
+            let (data, response) = try await urlSession.data(
+                from: url,
+                delegate: nil
+            )
 
             guard let httpResponse = response as? HTTPURLResponse else {
                 throw APIError.invalidResponse
@@ -38,6 +41,12 @@ struct NetworkManager: Networkable {
 
         } catch let error as APIError {
             throw error
+
+        } catch is CancellationError {
+            throw CancellationError()
+
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
 
         } catch {
             throw APIError.networkError(error)

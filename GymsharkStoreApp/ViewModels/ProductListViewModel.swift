@@ -5,9 +5,8 @@
 //  Created by Sandhya on 04/12/2026.
 //
 
-
-import Foundation
 import Combine
+import Foundation
 
 @MainActor
 final class ProductListViewModel: ObservableObject {
@@ -23,6 +22,10 @@ final class ProductListViewModel: ObservableObject {
     // MARK: - Dependencies
 
     private let repository: ProductRepositoryProtocol
+
+    // MARK: - Private Properties
+
+    private var hasLoaded = false
 
     // MARK: - Initializer
 
@@ -43,38 +46,39 @@ final class ProductListViewModel: ObservableObject {
 
         return products.filter { product in
             product.title.localizedCaseInsensitiveContains(query)
-            || product.colour.localizedCaseInsensitiveContains(query)
+                || product.colour.localizedCaseInsensitiveContains(query)
         }
     }
 
     // MARK: - Load Products
 
-    /* load products if needed */
+    /// Loads products once. Subsequent calls are ignored after a successful load.
     func loadProducts() async {
-        guard products.isEmpty else { return }
-            await refreshProducts()
+        guard !hasLoaded else { return }
+        await refreshProducts()
     }
-    
+
     func refreshProducts() async {
         guard !isLoading else { return }
 
         isLoading = true
         errorMessage = nil
-        
+
         defer {
             isLoading = false
         }
-        
+
         do {
             products = try await repository.fetchProducts()
-            
+            hasLoaded = true
+
         } catch is CancellationError {
             // Task cancelled, not a user-facing error
         } catch let error as URLError where error.code == .cancelled {
             // URLSession cancellation, same
         } catch {
             errorMessage = error.localizedDescription
-        }        
+        }
 
     }
 
@@ -84,5 +88,3 @@ final class ProductListViewModel: ObservableObject {
         searchText = ""
     }
 }
-
-

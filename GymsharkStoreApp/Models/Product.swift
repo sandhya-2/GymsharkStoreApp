@@ -17,14 +17,14 @@ struct Product: Codable, Identifiable, Hashable {
     let type: String
     let gender: [String]
     let fit: String?
-    let labels: [String]?
+    var labels: [String]?
     let colour: String
     let price: Double
     let compareAtPrice: Double?
     let discountPercentage: Double?
-    let inStock: Bool
-    let sizeInStock: [String]?
-    let availableSizes: [ProductVariant]
+    var inStock: Bool
+    var sizeInStock: [String]?
+    var availableSizes: [ProductVariant]
     let featuredMedia: ProductMedia?
     let media: [ProductMedia]
 }

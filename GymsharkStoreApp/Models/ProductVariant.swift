@@ -10,9 +10,9 @@ import Foundation
 struct ProductVariant: Codable, Identifiable, Hashable {
     let id: Int
     let sku: String
-    let size: String
-    let inStock: Bool
-    let inventoryQuantity: Int
+    var size: String
+    var inStock: Bool
+    var inventoryQuantity: Int
     let price: Double
 
     var isAvailable: Bool {

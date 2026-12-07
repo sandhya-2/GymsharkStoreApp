@@ -16,8 +16,8 @@ struct APIClient: APIClientProtocol {
     private let endpoint = APIConfiguration.productsEndpoint
 
     init(networkManager: Networkable = NetworkManager()) {
-            self.networkManager = networkManager
-        }
+        self.networkManager = networkManager
+    }
 
     // MARK: - Fetch Products
 
@@ -36,15 +36,15 @@ struct APIClient: APIClientProtocol {
         do {
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
-            
+
             let response = try decoder.decode(ProductResponse.self, from: data)
 
             return response.hits
-            
+
         } catch {
-         
+
             throw APIError.decodingError(error)
-            
-        }         
+
+        }
     }
 }
