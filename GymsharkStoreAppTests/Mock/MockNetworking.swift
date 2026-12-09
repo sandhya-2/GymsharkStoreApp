@@ -14,10 +14,13 @@ final class MockNetworking: Networking {
     var mockData = Data()
     var mockResponse: URLResponse?
     var error: Error?
+    var requestCount = 0
 
     func data(from url: URL, delegate: URLSessionTaskDelegate?) async throws
         -> (Data, URLResponse)
     {
+        requestCount += 1
+        
         if let error = error {
             throw error
         }

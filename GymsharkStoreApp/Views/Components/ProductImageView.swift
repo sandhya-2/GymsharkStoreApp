@@ -27,6 +27,9 @@ struct ProductImageView: View {
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
                     .transition(.opacity)
+            } else {
+                
+                placeholder
             }
 
             if isLoading {

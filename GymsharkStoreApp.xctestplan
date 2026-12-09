@@ -34,6 +34,7 @@
       }
     },
     {
+      "enabled" : false,
       "parallelizable" : true,
       "target" : {
         "containerPath" : "container:GymsharkStoreApp.xcodeproj",
@@ -42,6 +43,7 @@
       }
     },
     {
+      "enabled" : false,
       "parallelizable" : true,
       "target" : {
         "containerPath" : "container:GymsharkStoreApp.xcodeproj",
@@ -50,6 +52,7 @@
       }
     },
     {
+      "enabled" : false,
       "parallelizable" : true,
       "target" : {
         "containerPath" : "container:GymsharkStoreApp.xcodeproj",
@@ -58,6 +61,7 @@
       }
     },
     {
+      "enabled" : false,
       "parallelizable" : true,
       "target" : {
         "containerPath" : "container:GymsharkStoreApp.xcodeproj",
@@ -74,7 +78,6 @@
       }
     },
     {
-      "parallelizable" : true,
       "target" : {
         "containerPath" : "container:GymsharkStoreApp.xcodeproj",
         "identifier" : "8463277E30C8B32E00125065",

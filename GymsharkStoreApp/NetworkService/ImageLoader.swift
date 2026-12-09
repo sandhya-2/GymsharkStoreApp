@@ -14,18 +14,20 @@ final class ImageLoader {
     static let shared = ImageLoader()
 
     private let cache = NSCache<NSURL, UIImage>()
-    private let session: URLSession
+    private let session: Networking
 
-    init(session: URLSession = .shared) {
+    init(session: Networking = URLSession.shared) {
         self.session = session
         cache.countLimit = 100
-        cache.totalCostLimit = 50 * 1024 * 1024 // 50 MB
+        cache.totalCostLimit = 50 * 1024 * 1024  // 50 MB
     }
 
     // MARK: - Load Image
 
-    func loadImage(from url: URL) async -> UIImage? {
-
+    func loadImage(from url: URL?) async -> UIImage? {
+        guard let url else {
+            return nil
+        }
         let cacheKey = url as NSURL
 
         // Check cache
@@ -35,15 +37,19 @@ final class ImageLoader {
 
         do {
 
-            let (data, response) = try await session.data(from: url)
+            let (data, response) = try await session.data(from: url, delegate: nil)
 
             // Check HTTP response
             guard let httpResponse = response as? HTTPURLResponse else {
                 return nil
             }
 
-
             guard (200...299).contains(httpResponse.statusCode) else {
+                return nil
+            }
+            // Check image MIME type
+            guard let mimeType = httpResponse.mimeType,
+                  mimeType.hasPrefix("image/") else {
                 return nil
             }
 
@@ -65,7 +71,6 @@ final class ImageLoader {
             return nil
         }
     }
-
 
     // MARK: - Clear Cache
 

@@ -37,7 +37,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that the product list displays the navigation title.
     func test_ProductList_DisplaysNavigationTitle() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         XCTAssertTrue(
             app.navigationBars["Gymshark"]
                 .waitForExistence(timeout: 10)
@@ -46,7 +46,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that the total number of products is displayed.
     func test_ProductList_DisplaysProductCount() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let productCount = app.staticTexts.matching(
             NSPredicate(
                 format: "label MATCHES %@",
@@ -63,7 +63,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that product cards are displayed.
     func test_ProductList_DisplaysProducts() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(
                 format: "label CONTAINS %@",
@@ -78,7 +78,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that product cards display the correct information.
     func test_ProductList_DisplaysProductInformation() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(
                 format: "label CONTAINS %@",
@@ -98,7 +98,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that products can be searched by colour.
     func test_ProductList_SearchesProductsByColour() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let searchField = app.searchFields["Search products or colours"]
 
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
@@ -118,7 +118,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that clearing the search restores the full product list.
     func test_ProductList_ClearsSearch() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let searchField = app.searchFields["Search products or colours"]
 
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
@@ -143,14 +143,11 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     }
     
-    
-
     // MARK: - Product Navigation
 
     /// Verifies that selecting a product navigates to its detail screen.
     func test_ProductDetail_NavigatesToProductDetails() {
-        let app = XCUIApplication()
-
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Speed Leggings")
         ).firstMatch
@@ -175,8 +172,10 @@ final class GymsharkStoreAppUITests: XCTestCase {
         )
     }
     
+    /// Verifies that searching for a product that does not exist
+    ///
     func test_Search_NoMatch_ShowsNoResults() {
-        let app = XCUIApplication()
+        app = XCUIApplication()
         let searchField = app.searchFields["Search products or colours"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
         searchField.tap()
@@ -190,9 +189,9 @@ final class GymsharkStoreAppUITests: XCTestCase {
     // MARK: - Product Detail
 
     /// Verifies that product details are displayed correctly
+    
     func test_ProductDetail_DisplaysProductInformation() {
-        let app = XCUIApplication()
-
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Speed Leggings")
         ).firstMatch
@@ -211,6 +210,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
     
     /// Verifies that the product description is displayed.
         func test_ProductDetail_DisplaysProductDescription() {
+            app = XCUIApplication()
             let product = app.buttons.matching(
                 NSPredicate(
                     format: "label CONTAINS %@",
@@ -231,8 +231,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
 
     /// Verifies that available sizes can be selected.
     func test_ProductDetail_SelectsAvailableSize() {
-        let app = XCUIApplication()
-
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Speed Leggings")
         ).firstMatch
@@ -268,8 +267,7 @@ final class GymsharkStoreAppUITests: XCTestCase {
     /* unavailable sizes */
     /// Verifies that unavailable sizes cannot be selected.
     func test_ProductDetail_DisablesUnavailableSize() {
-        let app = XCUIApplication()
-
+        app = XCUIApplication()
         let product = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Speed Leggings")
         ).firstMatch
