@@ -187,10 +187,37 @@ final class ImageLoaderTests: XCTestCase {
         )!
     }
 
+//    private func makeImageData() throws -> Data {
+//
+//        let renderer = UIGraphicsImageRenderer(
+//            size: CGSize(width: 10, height: 10)
+//        )
+//
+//        let image = renderer.image { context in
+//            UIColor.red.setFill()
+//            context.fill(
+//                CGRect(x: 0, y: 0, width: 10, height: 10)
+//            )
+//        }
+//
+//        guard let data = image.pngData() else {
+//            throw NSError(
+//                domain: "ImageLoaderTests",
+//                code: 1
+//            )
+//        }
+//
+//        return data
+//    }
+
     private func makeImageData() throws -> Data {
 
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+
         let renderer = UIGraphicsImageRenderer(
-            size: CGSize(width: 10, height: 10)
+            size: CGSize(width: 10, height: 10),
+            format: format
         )
 
         let image = renderer.image { context in
@@ -209,5 +236,4 @@ final class ImageLoaderTests: XCTestCase {
 
         return data
     }
-
 }

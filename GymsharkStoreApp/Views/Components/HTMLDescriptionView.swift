@@ -7,7 +7,6 @@
 
 
 import SwiftUI
-import Foundation
 
 struct HTMLDescriptionView: View {
 
@@ -16,60 +15,57 @@ struct HTMLDescriptionView: View {
     @State private var attributedText: AttributedString?
 
     var body: some View {
-
         Group {
-
             if let attributedText {
                 Text(attributedText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ProgressView()
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .task(id: html) {
-
-            attributedText = nil
-
-            let convertedText = await Task.detached(
-                priority: .userInitiated
-            ) {
-
-                let data = Data(html.utf8)
-
-                guard let nsAttributedString = try? NSAttributedString(
-                    data: data,
-                    options: [
-                        .documentType: NSAttributedString.DocumentType.html,
-                        .characterEncoding: String.Encoding.utf8.rawValue
-                    ],
-                    documentAttributes: nil
-                ) else {
-                    return nil as AttributedString?
-                }
-
-                return AttributedString(nsAttributedString)
-            }.value
-
-            guard !Task.isCancelled else { return }
-
-            attributedText = convertedText
+            attributedText = HTMLConverter.attributedString(from: html)
         }
     }
 }
 
-#Preview {
-    HTMLDescriptionView(
-        html: """
-        <h2>Product Description</h2>
-        <p>Designed for performance and comfort.</p>
-        <ul>
-            <li>Lightweight fabric</li>
-            <li>Sweat-wicking technology</li>
-            <li>Four-way stretch</li>
-        </ul>
-        <p><strong>Perfect for:</strong> Training and everyday wear.</p>
-        """
-    )
-    .padding()
+@MainActor
+enum HTMLConverter {
+
+    static func attributedString(from html: String) -> AttributedString {
+
+        guard let mutable = try? NSMutableAttributedString(
+            data: Data(html.utf8),
+            options: [
+                .documentType: NSAttributedString.DocumentType.html,
+                .characterEncoding: String.Encoding.utf8.rawValue
+            ],
+            documentAttributes: nil
+        ) else {
+            return AttributedString(html)   // fallback: show raw text
+        }
+
+        let fullRange = NSRange(location: 0, length: mutable.length)
+
+        // Let the system pick the text colour (works in dark mode)
+        mutable.removeAttribute(.foregroundColor, range: fullRange)
+
+        // Replace Times New Roman with the body font, keeping bold/italic
+        mutable.enumerateAttribute(.font, in: fullRange) { value, range, _ in
+            guard let font = value as? UIFont else { return }
+            let traits = font.fontDescriptor.symbolicTraits
+                .intersection([.traitBold, .traitItalic])
+            let base = UIFont.preferredFont(forTextStyle: .body)
+            let descriptor = base.fontDescriptor.withSymbolicTraits(traits)
+                ?? base.fontDescriptor
+            mutable.addAttribute(
+                .font,
+                value: UIFont(descriptor: descriptor, size: 0),
+                range: range
+            )
+        }
+
+        return (try? AttributedString(mutable, including: \.uiKit))
+            ?? AttributedString(mutable.string)
+    }
 }

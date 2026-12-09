@@ -27,9 +27,6 @@ struct ProductImageView: View {
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
                     .transition(.opacity)
-            } else {
-                
-                placeholder
             }
 
             if isLoading {
@@ -37,6 +34,7 @@ struct ProductImageView: View {
             }
         }
         .clipped()
+        .accessibilityHidden(true)
         .task(id: imageURL) {
             await loadImage()
         }
@@ -89,7 +87,7 @@ struct ProductImageView: View {
 
             Color(.systemGray6)
 
-            Image(systemName: "photo")
+            Image(systemName: hasFailed ? "photo.badge.exclamationmark" : "photo")
                 .font(.largeTitle)
                 .foregroundStyle(.secondary)
         }
