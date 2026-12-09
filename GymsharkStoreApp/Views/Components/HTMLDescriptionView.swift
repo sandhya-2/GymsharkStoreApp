@@ -5,6 +5,7 @@
 //  Created by Sandhya on 04/12/2026.
 //
 
+
 import SwiftUI
 import Foundation
 
@@ -12,35 +13,48 @@ struct HTMLDescriptionView: View {
 
     let html: String
 
-    private var attributedText: AttributedString {
-        do {
-            let data = Data(html.utf8)
-
-            let nsAttributedString = try NSAttributedString(
-                data: data,
-                options: [
-                    .documentType: NSAttributedString.DocumentType.html,
-                    .characterEncoding: String.Encoding.utf8.rawValue
-                ],
-                documentAttributes: nil
-            )
-
-            return AttributedString(nsAttributedString)
-
-        } catch {
-            return AttributedString(
-                html.replacingOccurrences(
-                    of: "<[^>]+>",
-                    with: "",
-                    options: .regularExpression
-                )
-            )
-        }
-    }
+    @State private var attributedText: AttributedString?
 
     var body: some View {
-        Text(attributedText)
-            .frame(maxWidth: .infinity, alignment: .leading)
+
+        Group {
+
+            if let attributedText {
+                Text(attributedText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                ProgressView()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .task(id: html) {
+
+            attributedText = nil
+
+            let convertedText = await Task.detached(
+                priority: .userInitiated
+            ) {
+
+                let data = Data(html.utf8)
+
+                guard let nsAttributedString = try? NSAttributedString(
+                    data: data,
+                    options: [
+                        .documentType: NSAttributedString.DocumentType.html,
+                        .characterEncoding: String.Encoding.utf8.rawValue
+                    ],
+                    documentAttributes: nil
+                ) else {
+                    return nil as AttributedString?
+                }
+
+                return AttributedString(nsAttributedString)
+            }.value
+
+            guard !Task.isCancelled else { return }
+
+            attributedText = convertedText
+        }
     }
 }
 

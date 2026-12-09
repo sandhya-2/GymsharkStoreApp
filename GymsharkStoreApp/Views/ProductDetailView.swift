@@ -9,18 +9,22 @@ import SwiftUI
 
 struct ProductDetailView: View {
 
-    let product: Product
+    @StateObject private var viewModel: ProductDetailViewModel
 
-    @State private var selectedSize: ProductVariant?
+    init(product: Product) {
+        _viewModel = StateObject(
+            wrappedValue: ProductDetailViewModel(product: product)
+        )
+    }
 
     private var productImages: [ProductMedia] {
-        product.media.sorted {
+        viewModel.product.media.sorted {
             $0.position < $1.position
         }
     }
 
     private var availableSizes: [ProductVariant] {
-        product.availableSizes.filter {
+        viewModel.product.availableSizes.filter {
             $0.isAvailable
         }
     }
@@ -39,7 +43,7 @@ struct ProductDetailView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
 
-                    if let labels = product.labels,
+                    if let labels = viewModel.product.labels,
                         !labels.isEmpty
                     {
 
@@ -50,19 +54,19 @@ struct ProductDetailView: View {
                         }
                     }
 
-                    Text(product.title)
+                    Text(viewModel.product.title)
                         .font(.title2.weight(.bold))
 
-                    Text(product.colour)
+                    Text(viewModel.product.colour)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
 
                     HStack(spacing: 10) {
 
-                        Text(PriceFormatter.format(product.price))
+                        Text(PriceFormatter.format(viewModel.product.price))
                             .font(.title3.weight(.semibold))
 
-                        if let comparePrice = product.compareAtPrice {
+                        if let comparePrice = viewModel.product.compareAtPrice {
                             Text(PriceFormatter.format(comparePrice))
                                 .font(.subheadline)
                                 .strikethrough()
@@ -89,7 +93,7 @@ struct ProductDetailView: View {
                     Text("Product Description")
                         .font(.headline)
 
-                    HTMLDescriptionView(html: product.description)
+                    HTMLDescriptionView(html: viewModel.product.description)
                         .frame(minHeight: 40)
                 }
                 .padding(.horizontal)
@@ -131,10 +135,10 @@ struct ProductDetailView: View {
         HStack(spacing: 6) {
 
             Circle()
-                .fill(product.inStock ? .green : .red)
+                .fill(viewModel.product.inStock ? .green : .red)
                 .frame(width: 8, height: 8)
 
-            Text(product.inStock ? "In Stock" : "Out of Stock")
+            Text(viewModel.product.inStock ? "In Stock" : "Out of Stock")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -149,7 +153,7 @@ struct ProductDetailView: View {
             Text("Select Size")
                 .font(.headline)
 
-            if availableSizes.isEmpty {
+            if viewModel.inStockSizes.isEmpty {
 
                 Text("No sizes currently available")
                     .font(.subheadline)
@@ -164,11 +168,11 @@ struct ProductDetailView: View {
                     spacing: 10
                 ) {
 
-                    ForEach(product.availableSizes) { variant in
+                    ForEach(viewModel.availableSizes) { variant in
 
                         Button {
                             guard variant.isAvailable else { return }
-                            selectedSize = variant
+                            viewModel.selectSize(variant)
                         } label: {
 
                             Text(variant.size.uppercased())
@@ -176,12 +180,12 @@ struct ProductDetailView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                                 .background(
-                                    selectedSize?.id == variant.id
+                                    viewModel.selectedSize?.id == variant.id
                                         ? Color.black
                                         : Color(.systemGray6)
                                 )
                                 .foregroundStyle(
-                                    selectedSize?.id == variant.id
+                                    viewModel.selectedSize?.id == variant.id
                                         ? Color.white
                                         : Color.primary
                                 )
@@ -204,7 +208,7 @@ struct ProductDetailView: View {
                 }
             }
 
-            if let selectedSize {
+            if let selectedSize = viewModel.selectedSize {
                 Text("Selected size: \(selectedSize.size.uppercased())")
                     .font(.caption)
                     .foregroundStyle(.secondary)

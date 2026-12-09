@@ -8,7 +8,6 @@
 import Combine
 import Foundation
 
-@MainActor
 final class ProductDetailViewModel: ObservableObject {
 
     // MARK: - Product
@@ -18,11 +17,16 @@ final class ProductDetailViewModel: ObservableObject {
     // MARK: - Published Properties
 
     @Published private(set) var selectedSize: ProductVariant?
+    
+    // MARK: - Images
+
+    let productImages: [ProductMedia]
 
     // MARK: - Initializer
 
     init(product: Product) {
         self.product = product
+        self.productImages = product.media.sorted { $0.position < $1.position }
     }
 
     // MARK: - Product Information
@@ -41,12 +45,6 @@ final class ProductDetailViewModel: ObservableObject {
 
     var productDescription: String {
         product.description
-    }
-
-    // MARK: - Images
-
-    var productImages: [ProductMedia] {
-        product.media
     }
 
     // MARK: - Labels

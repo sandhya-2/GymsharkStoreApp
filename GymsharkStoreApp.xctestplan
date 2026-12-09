@@ -1,0 +1,86 @@
+{
+  "configurations" : [
+    {
+      "id" : "3118B6AF-2A92-489B-9B19-F1A494AB3561",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "environmentVariableEntries" : [
+      {
+        "key" : "OS_ACTIVITY_MODE",
+        "value" : "disable"
+      }
+    ],
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+      "identifier" : "847DA12130C33C9000D9E330",
+      "name" : "GymsharkStoreApp"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "enabled" : false,
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847DA16E30C381B500D9E330",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847DA17A30C3820D00D9E330",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847DA18630C3823800D9E330",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847DA19230C3826F00D9E330",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847F851C30C5B950005980C5",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "847F856730C5BB33005980C5",
+        "name" : "GymsharkStoreAppTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:GymsharkStoreApp.xcodeproj",
+        "identifier" : "8463277E30C8B32E00125065",
+        "name" : "GymsharkStoreAppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

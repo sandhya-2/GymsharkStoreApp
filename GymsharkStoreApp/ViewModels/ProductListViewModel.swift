@@ -13,10 +13,9 @@ final class ProductListViewModel: ObservableObject {
 
     // MARK: - Published Properties
 
-    @Published var products: [Product] = []
-    @Published var isLoading = false
+    @Published private(set) var products: [Product] = []
+    @Published private(set) var isLoading = false
     @Published var errorMessage: String?
-
     @Published var searchText = ""
 
     // MARK: - Dependencies

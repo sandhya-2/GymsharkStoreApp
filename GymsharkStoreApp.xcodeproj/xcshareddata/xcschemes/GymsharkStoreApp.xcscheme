@@ -27,11 +27,16 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES"
-      shouldAutocreateTestPlan = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES">
+      <TestPlans>
+         <TestPlanReference
+            reference = "container:GymsharkStoreApp.xctestplan"
+            default = "YES">
+         </TestPlanReference>
+      </TestPlans>
       <Testables>
          <TestableReference
-            skipped = "NO"
+            skipped = "YES"
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
@@ -87,6 +92,16 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "847F856730C5BB33005980C5"
                BuildableName = "GymsharkStoreAppTests.xctest"
+               ReferencedContainer = "container:GymsharkStoreApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8463277E30C8B32E00125065"
+               BuildableName = "GymsharkStoreAppUITests.xctest"
                ReferencedContainer = "container:GymsharkStoreApp.xcodeproj">
             </BuildableReference>
          </TestableReference>

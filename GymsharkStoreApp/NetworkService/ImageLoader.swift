@@ -30,31 +30,25 @@ final class ImageLoader {
 
         // Check cache
         if let cachedImage = cache.object(forKey: cacheKey) {
-            print("IMAGE CACHE HIT:", url.lastPathComponent)
             return cachedImage
         }
 
         do {
-            print("DOWNLOADING:", url.absoluteString)
 
             let (data, response) = try await session.data(from: url)
 
             // Check HTTP response
             guard let httpResponse = response as? HTTPURLResponse else {
-                print("INVALID HTTP RESPONSE:", response)
                 return nil
             }
 
-            print("HTTP STATUS:", httpResponse.statusCode)
 
             guard (200...299).contains(httpResponse.statusCode) else {
-                print("HTTP ERROR:", httpResponse.statusCode)
                 return nil
             }
 
             // Decode image
             guard let image = UIImage(data: data) else {
-                print("IMAGE DECODING FAILED:", url)
                 return nil
             }
 
@@ -65,12 +59,9 @@ final class ImageLoader {
                 cost: data.count
             )
 
-            print("IMAGE LOADED:", url.lastPathComponent)
-
             return image
 
         } catch {
-            print("IMAGE DOWNLOAD FAILED:", error.localizedDescription)
             return nil
         }
     }
